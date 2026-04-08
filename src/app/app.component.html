@@ -1,0 +1,112 @@
+<div class="container">
+  <!-- Header Section -->
+  <header class="header">
+    <h1>Item Management System</h1>
+    <p class="subtitle">Add items using a reactive form</p>
+  </header>
+
+  <!-- Success Message Alert -->
+  <div class="success-message" *ngIf="successMessage">
+    ✓ Item added successfully!
+  </div>
+
+  <!-- Form Section -->
+  <div class="form-section">
+    <h2>Add New Item</h2>
+    
+    <!-- Reactive Form using formGroup and ngSubmit -->
+    <!-- [formGroup]: Binds the form group to this template
+         (ngSubmit): Triggered when form is submitted via button or Enter key -->
+    <form [formGroup]="itemForm" (ngSubmit)="addItem()">
+      
+      <!-- Title Input Field -->
+      <div class="form-group">
+        <label for="title">Title <span class="required">*</span></label>
+        
+        <!-- formControlName: Binds input to 'title' form control
+             (blur): Marks field as touched when user leaves the field -->
+        <input 
+          type="text" 
+          id="title"
+          formControlName="title"
+          placeholder="Enter item title"
+          (blur)="itemForm.get('title')?.markAsTouched()"
+          class="form-input"
+          [ngClass]="{ 'error': isFieldInvalidAndTouched('title') }">
+        
+        <!-- Validation Error Message -->
+        <!-- Shows only when field is invalid AND touched by user -->
+        <div class="error-message" *ngIf="isFieldInvalidAndTouched('title')">
+          <small>❌ Title is required</small>
+        </div>
+      </div>
+
+      <!-- Description Textarea Field -->
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        
+        <!-- formControlName: Binds textarea to 'description' form control
+             (blur): Marks field as touched when user leaves the field -->
+        <textarea 
+          id="description"
+          formControlName="description"
+          placeholder="Enter item description"
+          rows="4"
+          (blur)="itemForm.get('description')?.markAsTouched()"
+          class="form-textarea"
+          [ngClass]="{ 'error': isFieldInvalidAndTouched('description') }"></textarea>
+        
+        <!-- Validation Error Message -->
+        <!-- Shows only when field is invalid AND touched by user -->
+        <div class="error-message" *ngIf="isFieldInvalidAndTouched('description')">
+          <small>❌ Description is required</small>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <!-- [disabled]: Button is disabled when form is invalid
+           This prevents submission of incomplete forms -->
+      <button 
+        type="submit" 
+        class="submit-button"
+        [disabled]="itemForm.invalid">
+        Add Item
+      </button>
+    </form>
+  </div>
+
+  <!-- Items List Section -->
+  <div class="items-section">
+    <h2>Item List</h2>
+    
+    <!-- Check if there are any items -->
+    <div *ngIf="items.length === 0" class="no-items-message">
+      <p>No items added yet. Start by filling the form above!</p>
+    </div>
+
+    <!-- Display items using *ngFor -->
+    <!-- *ngFor: Structural directive that repeats the element for each item
+         let item of items: Creates a template variable for each item in the array
+         let i = index: Provides the index of each item -->
+    <div *ngFor="let item of items; let i = index" class="item-card">
+      <!-- Item number and delete indicator -->
+      <div class="item-header">
+        <span class="item-number">Item {{ i + 1 }}</span>
+      </div>
+      
+      <!-- Item content -->
+      <div class="item-content">
+        <!-- Title displayed in bold -->
+        <h3 class="item-title">{{ item.title }}</h3>
+        
+        <!-- Description content -->
+        <p class="item-description">{{ item.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Total Items: <strong>{{ items.length }}</strong></p>
+  </footer>
+</div>
